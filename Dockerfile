@@ -8,15 +8,16 @@ WORKDIR /app
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        ca-certificates \
+       ca-certificates \
+       gcc \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt /app/requirements.txt
+COPY requirements.txt .
 
 RUN python -m pip install --upgrade pip \
     && pip install -r requirements.txt
 
-COPY app.py /app/app.py
+COPY app.py .
 
 RUN mkdir -p /app/workspace \
     && useradd --create-home --uid 10001 appuser \
